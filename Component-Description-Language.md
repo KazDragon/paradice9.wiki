@@ -21,7 +21,7 @@ If the type field is not present, it will be determined to be either estring or 
 Example:
 
     {
-      "name" : "image",
+      "name" : "image",  # Declares that this component is the type "image"
       "properties" : [
         { "name" : "background_brush",
           "type" : "element",
@@ -35,9 +35,9 @@ Example:
 It is possible to create an override set by declaring a cut down set of properties and using a "type" field in the root.  This will cause a component to be created with defaults from the given type, but properties will be set using the override set:
 
     {
-      "name" : "boxart",
-      "type" : "image",
-      "properties" : [
+      "name" : "boxart", # Declares that this component is the type "boxart"
+      "type" : "image",  # But is initialized as if it were an "image"
+      "properties" : [   # Except that it has the following properties:
         # NOTE: still has default background_brush
         "name" : "value",
         "value" : [
@@ -49,7 +49,7 @@ It is possible to create an override set by declaring a cut down set of properti
     }
 
 Composite components -- components made by arranging several sub-components together -- have two extra fields:
-* layout - chooses a layout to manage the subcomponents
+* layout - chooses a layout to manage the sub-components
 * content - an array of descriptions for sub-components
 
 The sub-components are described as if they were other components, but also have a field called "hint" which describes how the component should be arranged in the layout.  In a hypothetical example that describes an "OK" button:
