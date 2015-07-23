@@ -38,11 +38,34 @@ It is possible to create an override set by declaring a cut down set of properti
       "name" : "boxart",
       "type" : "image",
       "properties" : [
+        # NOTE: still has default background_brush
         "name" : "value",
         "value" : [
           "o-o",
           "| |",
           "o-o"
         ]
+      ]
+    }
+
+Composite components -- components made by arranging several sub-components together -- have two extra fields:
+* layout - chooses a layout to manage the subcomponents
+* content - an array of descriptions for sub-components
+
+The sub-components are described as if they were other components, but also have a field called "hint" which describes how the component should be arranged in the layout.  In a hypothetical example that describes an "OK" button:
+
+    {
+      "name" : "ok_button",
+      "type" : "composite_component",
+      "layout" : "framed",
+      "content" : [
+        { "type" : "solid_frame", # drop a default solid frame here
+          "hint" : "outer" },     # this is the outer component of a framed layout
+        { "type" : "image",       # drop an image here
+          "hint" : "inner",       # in the inner component of a framed layout
+          "properties" : [        # But override the image to be " OK ".
+            { "value" : [ " OK " ] }
+          ]
+        }
       ]
     }
